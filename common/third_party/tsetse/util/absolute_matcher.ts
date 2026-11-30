@@ -109,6 +109,7 @@ export enum Scope {
 export class AbsoluteMatcher {
   readonly filePath?: string;
   readonly bannedName: string;
+  private readonly lastName: string;
   readonly scope: Scope;
 
   constructor(
@@ -155,6 +156,10 @@ export class AbsoluteMatcher {
           'the Property-based PatternKinds.',
       );
     }
+
+    const dotIndex = this.bannedName.lastIndexOf('.');
+    this.lastName =
+      dotIndex >= 0 ? this.bannedName.slice(dotIndex + 1) : this.bannedName;
   }
 
   matches(n: ts.Node, tc: ts.TypeChecker): boolean {
@@ -193,6 +198,22 @@ export class AbsoluteMatcher {
       return (
         this.scope === Scope.GLOBAL && matchGoogGlobal(n, this.bannedName, tc)
       );
+    }
+
+    // Fast-reject by the symbol's own name before computing the expensive FQN.
+    // Only symbols whose name equals the final segment of bannedName, or
+    // default/internal symbols whose printed name may differ from Symbol.name,
+    // can produce a matching FQN.
+    const name = s.name;
+    if (
+      name !== this.lastName &&
+      name !== 'default' &&
+      !name.startsWith('__')
+    ) {
+      return false;
+    }
+    if (this.scope === Scope.PATH && s.getDeclarations() === undefined) {
+      return false;
     }
 
     // The TS-provided FQN tells us the full identifier, and the origin file
