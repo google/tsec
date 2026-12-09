@@ -187,33 +187,33 @@
     {
       "ruleName": "ban-domparser-parsefromstring",
       "start": {
-        "line": 10,
+        "line": 11,
         "character": 13
       },
       "end": {
-        "line": 10,
+        "line": 11,
         "character": 35
       }
     },
     {
       "ruleName": "ban-domparser-parsefromstring",
       "start": {
-        "line": 17,
+        "line": 19,
         "character": 13
       },
       "end": {
-        "line": 17,
+        "line": 19,
         "character": 47
       }
     },
     {
       "ruleName": "ban-domparser-parsefromstring",
       "start": {
-        "line": 24,
+        "line": 27,
         "character": 17
       },
       "end": {
-        "line": 24,
+        "line": 27,
         "character": 39
       }
     }
